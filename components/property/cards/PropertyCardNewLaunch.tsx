@@ -43,7 +43,7 @@ export function PropertyCardNewLaunch({ property, href }: PropertyCardProps) {
 
       <div className="p-3">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-medium text-brand-600 uppercase tracking-wider">{property.property_type}</span>
+          <span className="text-xs font-normal text-brand-600 tracking-wider">{property.property_type}</span>
           {property.builder && (
             <span className="text-xs text-neutral-800 font-medium truncate">
               <span className="text-xs text-neutral-400 font-normal truncate">Builder : </span>
@@ -85,9 +85,9 @@ export function PropertyCardNewLaunch({ property, href }: PropertyCardProps) {
         </div>
 
         <div className="flex items-center justify-between">
-          <div>
+          <div className="flex items-baseline gap-1">
             <div className="text-lg font-bold text-neutral-900">{formatPriceRange(property.price, property.price_max)}</div>
-            <div className="text-xs text-neutral-400">onwards</div>
+            <div className="text-xs text-neutral-500">onwards</div>
           </div>
           <span aria-hidden="true" className="text-sm font-semibold text-brand-600 group-hover:underline">
             View Details <ArrowUpRight className="inline-block h-4 w-4" />

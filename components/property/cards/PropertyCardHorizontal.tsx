@@ -53,7 +53,7 @@ export function PropertyCardHorizontal({ property, href }: PropertyCardHorizonta
         <div className="p-4 md:p-6 flex flex-col justify-between min-h-[320px] md:min-h-[360px]">
           <div>
             <div className="flex items-center justify-between gap-4 mb-2">
-              <span className="text-xs font-medium text-brand-600 uppercase tracking-wider">{property.property_type}</span>
+              <span className="text-sm font-normal text-brand-600 tracking-wider">{property.property_type}</span>
               {property.builder && (
                 <span className="text-sm text-neutral-800 font-medium truncate">
                   <span className="text-sm text-neutral-400 font-normal truncate">Builder : </span>
@@ -119,7 +119,7 @@ export function PropertyCardHorizontal({ property, href }: PropertyCardHorizonta
 
           <div className="flex items-end justify-between gap-4 mt-2 pt-3 border-t border-neutral-200">
             <div>
-              <div className="text-xs text-neutral-400 mb-1">Price starting from</div>
+              <div className="text-xs text-neutral-500 mb-1">Price starting from</div>
               <div className="text-lg md:text-xl font-bold text-neutral-900">
                 {formatPriceRange(property.price, property.price_max)}
               </div>

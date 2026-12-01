@@ -140,7 +140,7 @@ export function StickyChatBot() {
                     }`}
             >
                 {/* header */}
-                <header className="relative overflow-hidden bg-gradient-to-br from-brand-600 via-brand-600 to-brand-800 px-5 pb-5 pt-4 text-white">
+                <header className="relative overflow-hidden bg-gradient-to-br from-brand-600 via-brand-600 to-brand-800 px-4 pb-4 pt-4 text-white">
                     <div
                         aria-hidden="true"
                         className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl"

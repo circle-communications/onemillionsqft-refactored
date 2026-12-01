@@ -32,7 +32,7 @@ export function PropertySmallCard({ property, href }: PropertySmallCardProps) {
       {/* Content – three fixed zones: header / location / price */}
       <div className="flex flex-1 min-w-0 flex-col p-3 sm:p-4">
         <div className="min-w-0">
-          <span className="block h-4 text-[10px] font-medium leading-4 text-brand-600 uppercase tracking-wider truncate">
+          <span className="block h-4 text-xs font-normal leading-4 text-brand-600 tracking-wider truncate">
             {property.property_type}
           </span>
           <h3 className="font-sans text-sm sm:text-base font-bold leading-snug text-neutral-900 line-clamp-1 group-hover:text-brand-600 transition-colors">

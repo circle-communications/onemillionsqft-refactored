@@ -3,29 +3,20 @@
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { LeadSubmitError, submitLead } from '@/lib/leads/client';
-import { Honeypot } from '@/components/layout/Honeypot';
 import { BUDGET_BANDS, CATEGORIES } from '@/lib/constants/property';
-import { allPropertiesHref, budgetHref, categoryHref } from '@/lib/search/links';
+import { budgetHref, categoryHref } from '@/lib/search/links';
 import { PATHS, SITE } from '@/lib/site';
 import {
   Mail,
-  Phone,
-  MapPin,
   Facebook,
-  Twitter,
   Instagram,
   Linkedin,
   Youtube,
   Send,
-  ShieldCheck,
-  Award,
-  Building2,
-  Headphones,
   ArrowUp,
-  ArrowRight,
   CheckCircle2,
-  Clock,
   MessageCircle,
+  BellRing,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -35,13 +26,6 @@ import {
    Pages that do not exist in this app are not linked. */
 
 const CONTACT = SITE;
-
-const TRUST: { icon: LucideIcon; title: string; desc: string }[] = [
-  { icon: ShieldCheck, title: 'RERA Verified Projects', desc: 'Every project checked for registration' },
-  { icon: Award, title: 'Trusted Developers', desc: 'Only established, reputed builders' },
-  { icon: Building2, title: 'Handpicked Properties', desc: 'Curated listings, no clutter' },
-  { icon: MapPin, title: 'High-Value Localities', desc: 'Prime, high-growth micro-markets' },
-];
 
 /** Put the real profile URL in `href` and the icon appears; entries still on '#' are not rendered. */
 const SOCIALS: { icon: LucideIcon; label: string; href: string }[] = [
@@ -65,10 +49,10 @@ const COMPANY: LinkItem[] = [
   { label: 'Terms & Conditions', href: '/' },
 ];
 
-const EXPLORE_PROPERTIES: LinkItem[] = [
-  ...CATEGORIES.map((c) => ({ label: c.label, href: categoryHref(c.slug) })),
-  // { label: 'Explore All Properties', href: allPropertiesHref() },
-];
+const EXPLORE_PROPERTIES: LinkItem[] = CATEGORIES.map((c) => ({
+  label: c.label,
+  href: categoryHref(c.slug),
+}));
 
 const BY_BUDGET: LinkItem[] = BUDGET_BANDS.map((b) => ({ label: b.label, href: budgetHref(b.slug) }));
 
@@ -86,17 +70,33 @@ const LEGAL: LinkItem[] = [
   { label: 'RERA', href: 'https://rera.tn.gov.in/' },
 ];
 
-// const LOGO_SRC =
-//   'https://res.cloudinary.com/dib2kvojz/image/upload/v1790676126/one-million-sqft-logo-white_cpkpdl.png';
 const LOGO_SRC =
   'https://res.cloudinary.com/dib2kvojz/image/upload/v1792490320/one-million-sqft-logo_blyf18.png';
+
+const SKYLINE: number[][] = [
+  [40, 150, 90, 110],
+  [140, 100, 70, 160],
+  [220, 170, 100, 90],
+  [330, 60, 80, 200],
+  [420, 130, 110, 130],
+  [540, 180, 70, 80],
+  [620, 90, 90, 170],
+  [720, 140, 100, 120],
+  [830, 40, 70, 220],
+  [910, 120, 100, 140],
+  [1020, 170, 80, 90],
+  [1110, 80, 90, 180],
+  [1210, 150, 100, 110],
+  [1320, 110, 80, 150],
+];
 
 /* -------------------------- Sub-components -------------------------- */
 
 function FooterColumn({ title, links }: { title: string; links: LinkItem[] }) {
   return (
     <div>
-      <h3 className="mb-4 text-sm font-sans font-semibold uppercase tracking-wide text-neutral-500 underline underline-offset-2">
+      <h3 className="font-sans mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white">
+        <span className="h-3.5 w-1 bg-brand-500" aria-hidden />
         {title}
       </h3>
       <ul className="space-y-3 text-sm">
@@ -104,8 +104,12 @@ function FooterColumn({ title, links }: { title: string; links: LinkItem[] }) {
           <li key={l.label}>
             <Link
               href={l.href}
-              className="inline-block text-neutral-300 transition-all hover:translate-x-0.5 hover:text-brand-400"
+              className="group inline-flex items-center gap-0 text-neutral-400 transition-colors duration-200 hover:text-white"
             >
+              <span
+                aria-hidden
+                className="h-px w-0 bg-brand-500 transition-all duration-200 group-hover:mr-2 group-hover:w-3"
+              />
               {l.label}
             </Link>
           </li>
@@ -115,12 +119,39 @@ function FooterColumn({ title, links }: { title: string; links: LinkItem[] }) {
   );
 }
 
+function Skyline() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1440 260"
+      preserveAspectRatio="xMidYMax slice"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-56 w-full text-white md:h-72"
+    >
+      <defs>
+        <pattern id="footer-skyline-win" width="14" height="18" patternUnits="userSpaceOnUse">
+          <rect x="4" y="5" width="6" height="8" fill="none" stroke="currentColor" strokeWidth="0.8" />
+        </pattern>
+      </defs>
+      <g opacity="0.07" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round">
+        {SKYLINE.map(([x, y, w, h]) => (
+          <g key={x}>
+            <rect x={x} y={y} width={w} height={h} fill="none" />
+            <rect x={x + 4} y={y + 6} width={w - 8} height={h - 6} fill="url(#footer-skyline-win)" stroke="none" />
+          </g>
+        ))}
+        <line x1="865" y1="40" x2="865" y2="14" />
+        <line x1="370" y1="60" x2="370" y2="38" />
+        <line x1="0" y1="259" x2="1440" y2="259" />
+      </g>
+    </svg>
+  );
+}
+
 /* ------------------------------ Footer ------------------------------ */
 
 /** `popularSearches` is computed from live listings by the server wrapper (components/layout/Footer.tsx). */
 export function FooterContent({ popularSearches }: { popularSearches: LinkItem[] }) {
   const [email, setEmail] = useState('');
-  // const [trap, setTrap] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -129,9 +160,7 @@ export function FooterContent({ popularSearches }: { popularSearches: LinkItem[]
     if (!email) return;
     setStatus('loading');
     try {
-      await
-        // submitLead('newsletter', { email: email.trim(), hp: trap });
-        submitLead('newsletter', { email: email.trim() })
+      await submitLead('newsletter', { email: email.trim() });
       setStatus('success');
       setEmail('');
       setTimeout(() => setStatus('idle'), 4000);
@@ -144,109 +173,97 @@ export function FooterContent({ popularSearches }: { popularSearches: LinkItem[]
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer className="bg-black text-neutral-300">
-      {/* CTA banner */}
-      {/* <div className="bg-gradient-to-r from-brand-700 to-brand-500">
-        <div className="container-xx flex flex-col items-center justify-between gap-6 py-10 text-center lg:flex-row lg:text-left">
-          <div>
-            <h2 className="text-2xl font-semibold text-white">
-              Looking for your dream property?
-            </h2>
-            <p className="mt-1 text-sm text-white/80">
-              Talk to our property experts for free, unbiased guidance on RERA-verified projects.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/properties"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-100"
-            >
-              Explore Properties
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/60 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              <Headphones className="h-4 w-4" />
-              Talk to an Expert
-            </Link>
-          </div>
-        </div>
-      </div> */}
+    <footer className="relative overflow-hidden bg-neutral-950 text-neutral-300">
+      {/* Top accent line */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/70 to-transparent"
+      />
 
-      {/* Trust strip */}
-      {/* <div className="border-b border-neutral-800">
-        <div className="container-xx grid grid-cols-1 gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="flex items-center gap-3">
-              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-neutral-800 text-brand-500">
-                <Icon className="h-5 w-5" />
+      {/* Grid lines */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+          WebkitMaskImage: 'radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%)',
+          maskImage: 'radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%)',
+        }}
+      />
+
+      <Skyline />
+
+      {/* Newsletter (glass card) */}
+      <div className="container-xx relative pt-14">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_8px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl md:p-8">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent"
+          />
+          <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-brand-500">
+                <BellRing className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-medium text-white">{title}</p>
-                <p className="text-xs text-neutral-400">{desc}</p>
+                <h3 className="mb-1 font-serif text-xl font-semibold text-white">
+                  Find Your Dream Property with Us
+                </h3>
+                <p className="max-w-lg text-sm text-neutral-400">
+                  Get the latest property launches, exclusive deals, and real estate updates delivered to your inbox.
+                </p>
               </div>
             </div>
-          ))}
-        </div>
-      </div> */}
 
-      {/* Newsletter */}
-      <div className="border-b border-neutral-800">
-        <div className="container-xx flex flex-col items-center justify-between gap-6 py-10 lg:flex-row">
-          <div>
-            <h3 className="mb-1 text-lg font-semibold text-white">
-              Find Your Dream Property with Us
-            </h3>
-            <p className="text-sm text-neutral-400">
-              Get the latest property launches, exclusive deals, and real estate updates delivered to your inbox.
-            </p>
-          </div>
-          <div className="w-full max-w-md">
-            <form onSubmit={handleSubscribe} className="relative flex w-full gap-2">
-              {/* <Honeypot value={trap} onChange={setTrap} /> */}
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (status !== 'idle') setStatus('idle');
-                }}
-                placeholder="Enter your email"
-                aria-label="Email address"
-                className="w-full rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-brand-600"
-              />
-              <button
-                type="submit"
-                disabled={status === 'loading'}
-                className="flex flex-shrink-0 items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-500 disabled:opacity-60"
+            <div className="w-full max-w-md">
+              <form
+                onSubmit={handleSubscribe}
+                className="flex w-full items-center gap-2 rounded-xl border border-white/10 bg-black/40 p-1.5 transition-colors focus-within:border-brand-500/60"
               >
-                {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
-                <Send className="h-4 w-4" />
-              </button>
-            </form>
-            {status === 'success' && (
-              <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald-400" role="status">
-                <CheckCircle2 className="h-4 w-4" /> Thanks! You’re subscribed.
-              </p>
-            )}
-            {status === 'error' && (
-              <p className="mt-2 text-xs text-red-400" role="alert">
-                {errorMessage || 'Something went wrong. Please try again.'}
-              </p>
-            )}
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (status !== 'idle') setStatus('idle');
+                  }}
+                  placeholder="Enter your email"
+                  aria-label="Email address"
+                  className="w-full bg-transparent px-3 py-2 text-sm text-white placeholder:text-neutral-500 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={status === 'loading'}
+                  className="flex shrink-0 items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-500 disabled:opacity-60"
+                >
+                  {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
+                  <Send className="h-4 w-4" />
+                </button>
+              </form>
+              {status === 'success' && (
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald-400" role="status">
+                  <CheckCircle2 className="h-4 w-4" /> Thanks! You’re subscribed.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="mt-2 text-xs text-red-400" role="alert">
+                  {errorMessage || 'Something went wrong. Please try again.'}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
       {/* Main links */}
-      <div className="container-xx py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-6">
+      <div className="container-xx relative py-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
           {/* Brand + contact */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="mb-4 inline-flex items-center gap-2">
+          <div className="sm:col-span-2 lg:col-span-2">
+            <Link href="/" className="mb-5 inline-flex items-center gap-2">
               <img src={LOGO_SRC} alt="OneMillionSqFt" className="h-10 w-auto object-contain" />
             </Link>
             <p className="mb-6 max-w-sm text-sm leading-relaxed text-neutral-400">
@@ -255,96 +272,83 @@ export function FooterContent({ popularSearches }: { popularSearches: LinkItem[]
             </p>
 
             <ul className="mb-6 space-y-3 text-sm">
-              {/* <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 flex-shrink-0 text-brand-500" />
-                <a href={CONTACT.phoneHref} className="transition-colors hover:text-brand-400">
-                  {CONTACT.phone}
-                </a>
-              </li> */}
-              <li className="flex items-center gap-3">
-                <MessageCircle className="h-5 w-5 flex-shrink-0 text-brand-500" />
+              <li>
                 <a
                   href={CONTACT.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-brand-400"
+                  className="group inline-flex items-center gap-3 text-neutral-300 transition-colors hover:text-white"
                 >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-brand-500 transition-colors group-hover:border-brand-500/50 group-hover:bg-brand-500/10">
+                    <MessageCircle className="h-4 w-4" />
+                  </span>
                   Chat on WhatsApp
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 flex-shrink-0 text-brand-500" />
-                <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-brand-400">
+              <li>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="group inline-flex items-center gap-3 text-neutral-300 transition-colors hover:text-white"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-brand-500 transition-colors group-hover:border-brand-500/50 group-hover:bg-brand-500/10">
+                    <Mail className="h-4 w-4" />
+                  </span>
                   {CONTACT.email}
                 </a>
               </li>
-              {/* <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
-                <span>{CONTACT.cities}</span>
-              </li> */}
-              {/* <li className="flex items-center gap-3">
-                <Clock className="h-5 w-5 flex-shrink-0 text-brand-500" />
-                <span>{CONTACT.hours}</span>
-              </li> */}
             </ul>
 
-            <div className="flex gap-3">
-              {SOCIAL_LINKS.map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-800 transition-colors hover:bg-brand-600"
-                >
-                  <Icon className="h-4 w-4 text-white" />
-                </a>
-              ))}
-            </div>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="flex gap-3">
+                {SOCIAL_LINKS.map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-neutral-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500 hover:bg-brand-600 hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <FooterColumn title="Company" links={COMPANY} />
           <FooterColumn title="Explore" links={EXPLORE_PROPERTIES} />
-          {/* <FooterColumn title="Chennai" links={CHENNAI} /> */}
-          {/* <FooterColumn title="Bengaluru" links={BENGALURU} /> */}
-          {/* <FooterColumn title="Buyer Tools" links={BUYER_TOOLS} /> */}
           <FooterColumn title="Filter by Budget" links={BY_BUDGET} />
           <FooterColumn title="For Builders" links={FOR_BUILDERS} />
         </div>
 
-        {/* Resources + popular searches */}
-        <div className="mt-14 grid grid-cols-1 gap-10 border-t border-neutral-800 pt-10 lg:grid-cols-6">
-          {/* <div className="lg:col-span-1">
-            <FooterColumn title="Resources" links={RESOURCES} />
-          </div> */}
-          {popularSearches.length > 0 && (
-            // <div className="lg:col-span-5">
-            <div className="lg:col-span-6">
-              <h3 className="mb-4 text-sm font-sans font-semibold text-neutral-400 uppercase tracking-wide text-neutral-500 underline underline-offset-2">
-                Popular Searches
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {popularSearches.map((s) => (
-                  <Link
-                    key={s.label}
-                    href={s.href}
-                    className="rounded-full border border-neutral-700 px-3.5 py-1.5 text-xs text-neutral-300 transition-colors hover:border-brand-500 hover:bg-neutral-800 hover:text-brand-400"
-                  >
-                    {s.label}
-                  </Link>
-                ))}
-              </div>
+        {/* Popular searches */}
+        {popularSearches.length > 0 && (
+          <div className="mt-14 border-t border-white/10 pt-10">
+            <h3 className="font-sans mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white">
+              <span className="h-3.5 w-1 bg-brand-500" aria-hidden />
+              Popular Searches
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {popularSearches.map((s) => (
+                <Link
+                  key={s.label}
+                  href={s.href}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs text-neutral-300 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500/60 hover:bg-brand-500/10 hover:text-white"
+                >
+                  {s.label}
+                </Link>
+              ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Disclaimer */}
-      <div className="border-t border-neutral-800 bg-neutral-950/40">
-        <div className="container-xx py-6">
+      <div className="container-xx relative pb-8">
+        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm">
           <p className="text-xs leading-relaxed text-neutral-500">
-            <span className="font-medium text-neutral-400">Disclaimer:</span> The information on this
+            <span className="font-semibold text-neutral-300">Disclaimer:</span> The information on this
             website, including prices, specifications, images and availability, is indicative and
             subject to change without notice. It does not constitute an offer or contract. Buyers are
             advised to verify project details, approvals and RERA registration with the respective
@@ -354,13 +358,12 @@ export function FooterContent({ popularSearches }: { popularSearches: LinkItem[]
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-neutral-800">
+      <div className="relative border-t border-white/10 bg-black/40 backdrop-blur-md">
         <div className="container-xx flex flex-col items-center justify-between gap-4 py-6 text-sm text-neutral-400 md:flex-row">
           <p>&copy; {new Date().getFullYear()} OneMillionSqFt. All Rights Reserved</p>
-          {/* <p>Developed by Jagatheeswaran</p> */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {LEGAL.map((l) => (
-              <a key={l.label} href={l.href} className="transition-colors hover:text-brand-400">
+              <a key={l.label} href={l.href} className="transition-colors hover:text-white">
                 {l.label}
               </a>
             ))}
@@ -368,7 +371,7 @@ export function FooterContent({ popularSearches }: { popularSearches: LinkItem[]
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-800 text-white transition-colors hover:bg-brand-600"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500 hover:bg-brand-600"
             >
               <ArrowUp className="h-4 w-4" />
             </button>

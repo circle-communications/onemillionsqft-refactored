@@ -155,10 +155,10 @@ export function BuilderCards({ builders }: { builders: ShowcaseBuilder[] }) {
         {/* Header + arrows */}
         <div className="mb-10 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <div className="text-left">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-4 py-1 text-xs font-semibold uppercase text-brand-500">
+            {/* <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-4 py-1 text-xs font-semibold uppercase text-brand-500">
               <BadgeCheck className="h-3.5 w-3.5" />
               Our Trusted Partners
-            </span>
+            </span> */}
             <h2 className="mb-3 font-serif text-2xl font-bold text-neutral-900 md:text-3xl">Trusted Builders</h2>
             <p className="max-w-2xl text-neutral-500">
               We partner with Chennai&apos;s most reputed developers, known for quality construction and timely delivery

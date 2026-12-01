@@ -36,7 +36,7 @@ export function ChangingWord({ words, interval = 2500 }: { words: string[]; inte
                                 : "translate-y-full opacity-0 transition-none"
                         }`}
                 >
-                    {w}
+                    #{w}
                 </span>
             ))}
         </span>

@@ -103,3 +103,21 @@
     animation: none;
   }
 }
+
+
+/* slow background drift */
+@keyframes hero-drift {
+  from { transform: scale(1.05) translate3d(0, 0, 0); }
+  to   { transform: scale(1.1)  translate3d(-1.5%, -1%, 0); }
+}
+.animate-hero-drift { animation: hero-drift 24s ease-in-out infinite alternate; }
+
+/* hand-drawn underline reveal */
+@keyframes hero-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+.hero-underline { animation: hero-reveal 0.9s 0.5s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-underline { animation: none; }
+}

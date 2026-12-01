@@ -79,8 +79,22 @@ function useLockBody(locked: boolean) {
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-md bg-green-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-green-700">
+    // <span className="rounded-md bg-green-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-green-700">
+    //   {children}
+    // </span>
+    <span className="relative inline-block overflow-hidden rounded-md bg-green-200 px-1.5 text-[10px] font-bold uppercase tracking-wide text-green-700">
       {children}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/80 to-transparent motion-reduce:hidden"
+        style={{ animation: 'badge-shine 2.5s ease-in-out infinite' }}
+      />
+      <style>{`
+    @keyframes badge-shine {
+      0%   { transform: translateX(-150%) skewX(-20deg); }
+      60%, 100% { transform: translateX(300%) skewX(-20deg); }
+    }
+  `}</style>
     </span>
   );
 }

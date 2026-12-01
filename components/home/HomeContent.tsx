@@ -25,6 +25,13 @@ import {
   TrendingUp,
   Warehouse,
   type LucideIcon,
+  Building2,
+  BadgeCheck,
+  Handshake,
+  CirclePercent,
+  Pause,
+  Play,
+  Crown,
 } from 'lucide-react';
 import Image from "next/image";
 
@@ -59,6 +66,7 @@ import { ChangingWord } from '@/components/home/ChangingWord';
 import { PropertyAd, StickyPropertyAd } from '../property/listing/StickyPropertyAd';
 import { StickyChatBot } from '../property/listing/StickyChatBot';
 import { StickyExpertTab } from '../property/listing/StickyExpertTab';
+import { useRef, useState } from 'react';
 
 /* ───────────────────────────── Props ───────────────────────────── */
 
@@ -84,7 +92,7 @@ const HERO_KEYWORDS: { label: string; href: string }[] = [
   { label: 'Ready to Move', href: possessionHref('ready-to-move') },
   { label: '2 BHK Flats', href: bhkHref([2], { category: ['flat-apartment'] }) },
   { label: 'Under Construction', href: possessionHref('under-construction') },
-  // { label: 'Plots', href: categoryHref('residential-plot') },
+  { label: 'Plots', href: categoryHref('residential-plot') },
   { label: 'Commercial Spaces', href: categoryHref('commercial-space') },
 ];
 
@@ -227,12 +235,30 @@ const FEATURED_AD: PropertyAd = {
   href: '/property/arun-excello-temple-green-township-oragadam',
 };
 
+
 /* ───────────────────────────── Page ───────────────────────────── */
 
 export function HomeContent({ featured, exclusive, latest, cities, stats, builders }: HomeContentProps) {
   const inDemand = featured.slice(0, 6);
   const chennai = cities.find((c) => c.slug === 'chennai');
   const bengaluru = cities.find((c) => c.slug === 'bengaluru');
+
+  const swiperRef = useRef<any>(null);
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+
+  const syncEdges = (row: HTMLElement) => {
+    const wrap = row.parentElement;
+    if (!wrap) return;
+    wrap.dataset.start = String(row.scrollLeft <= 4);
+    wrap.dataset.end = String(row.scrollLeft + row.clientWidth >= row.scrollWidth - 4);
+  };
+
+  const TRUST_CHIPS = [
+    { icon: BadgeCheck, text: "RERA Registered" },
+    { icon: ShieldCheck, text: "Trusted Developers" },
+    { icon: CirclePercent, text: "100% No Brokerage" },
+  ];
 
   const statBlocks = [
     { label: 'Available Properties', value: stats.total },
@@ -247,85 +273,30 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
       <section className="relative min-h-[520px] md:min-h-[540px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            // src="https://res.cloudinary.com/dib2kvojz/image/upload/v1793249862/1M_Building_1_vdgnek.jpg"
-            src="https://res.cloudinary.com/dib2kvojz/image/upload/v1795871623/Gemini_Generated_Image_ebtt3eebtt3eebtt_r7eufw.png"
+            src="https://res.cloudinary.com/dib2kvojz/image/upload/v1796105121/city-skyline-background-with-modern-urban-design-soft-haze-large-copy-space-ideal-real-estate-corporate-marketing_fky78k.jpg"
             alt=""
             className="block md:hidden w-full h-full object-cover"
           />
-          {/* <img
-            src="https://res.cloudinary.com/dib2kvojz/image/upload/v1793249864/1M_Building_2_wcxwio.jpg"
-            alt=""
-            className="hidden md:block w-full h-full object-cover"
-          /> */}
           <img
-            src="https://res.cloudinary.com/dib2kvojz/image/upload/v1795871623/Gemini_Generated_Image_ebtt3eebtt3eebtt_r7eufw.png"
+            src="https://res.cloudinary.com/dib2kvojz/image/upload/v1796105121/city-skyline-background-with-modern-urban-design-soft-haze-large-copy-space-ideal-real-estate-corporate-marketing_fky78k.jpg"
             alt=""
             className="hidden md:block w-full h-full object-cover"
           />
-          {/* <img
-            src="https://res.cloudinary.com/dib2kvojz/image/upload/v1795686297/san-lorenzo-beach-buildings-scape-gijon-asturias-spain-hand-drawn-black-white-vector_fafj0o.png"
-            alt=""
-            className="hidden md:block w-full h-full object-cover"
-          /> */}
-
-          {/* <img
-            src="https://res.cloudinary.com/dib2kvojz/image/upload/v1795513119/city-concept-3d-rendering_wbab1q.jpg"
-            alt=""
-            className="hidden md:block w-full h-full object-cover"
-          /> */}
-          {/* <div className="absolute inset-0 bg-gradient-to-t from-black/80" /> */}
-          {/* <div className="absolute inset-0 bg-gradient-to-b from-transparent via-amber-500/20 to-transparent" /> */}
-          <div className="absolute inset-0 bg-gradient-to-b from-amber-400/20 via-neutral-600/40 to-transparent" />
-          {/* <div className="absolute inset-0 bg-gradient-to-br from-neutral-700 via-neutral-900 to-neutral-800" /> */}
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent" />
         </div>
 
         <div className="container-x relative z-10 pt-20 pb-5">
           <div className="max-w-3xl mb-6 animate-slide-up text-center">
-            {/* <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-white-600/90 backdrop-blur-xl text-white text-xs font-medium mb-4 border border-white/70">
+            {/* <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-white/90 backdrop-blur-xl text-black text-xs font-medium mb-4">
               <ShieldCheck className="h-4 w-4" />
               Explore. Discover. Own.
             </div> */}
-            {/* <h1 className="font-serif text-2xl sm:text-3xl md:text-3xl font-semibold text-white leading-tight mb-4">
-              Your Dream Property Awaits
-            </h1> */}
-            {/* <h1 className="font-sans text-2xl sm:text-3xl md:text-3xl font-bold text-white leading-tight mb-4">
-              Your Dream <ChangingWord words={["Flat", "Plot", "Villa", "Space"]} /> Awaits
-            </h1> */}
 
-            {/* <h1 className="font-sans text-2xl sm:text-3xl md:text-3xl font-bold text-white leading-tight mb-4">
+            <h1 className="font-sans text-2xl sm:text-3xl md:text-3xl font-bold text-black leading-tight mb-4">
               Your Dream{" "}
               <span className="relative inline-block">
                 <ChangingWord words={["Flat", "Plot", "Villa", "Space"]} />
-                <svg
-                  className="absolute left-0 -bottom-2 w-full h-3 pointer-events-none"
-                  viewBox="0 0 200 20"
-                  preserveAspectRatio="none"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 8 C 40 2, 90 4, 198 6"
-                    stroke="#BC1F1A"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  <path
-                    d="M20 16 C 70 11, 130 12, 185 14"
-                    stroke="#BC1F1A"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-              </span>{" "}
-              Awaits
-            </h1> */}
-            <h1 className="font-sans text-2xl sm:text-3xl md:text-3xl font-bold text-white leading-tight mb-4">
-              Your Dream{" "}
-              <span className="relative inline-block">
-                <ChangingWord words={["Flat", "Plot", "Villa", "Space"]} />
-                <svg
+                {/* <svg
                   className="absolute left-0 -bottom-2 w-full h-3 pointer-events-none"
                   viewBox="0 0 200 20"
                   preserveAspectRatio="none"
@@ -335,7 +306,6 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                   <path
                     d="M2 8 Q 100 12 198 6"
                     stroke="#BC1F1A"
-                    // stroke="#E23737"
                     strokeWidth="3"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
@@ -343,51 +313,95 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                   <path
                     d="M30 15 Q 110 18 175 13"
                     stroke="#BC1F1A"
-                    // stroke="#E23737"
                     strokeWidth="3"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                   />
-                </svg>
+                </svg> */}
               </span>{" "}
-              Awaits
+              Awaits Here
             </h1>
-            <p className="text-sm sm:text-base lg:text-base text-white/80 leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-base text-neutral-600/90 leading-relaxed">
               Discover RERA-registered premium flats, plots, and commercial spaces from trusted developers.
             </p>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              {[
+                { icon: BadgeCheck, text: "RERA Registered" },
+                { icon: ShieldCheck, text: "Trusted Developers" },
+                { icon: CirclePercent, text: "100% No Brokerage" },
+              ].map(({ icon: Icon, text }) => (
+                <span
+                  key={text}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/60 backdrop-blur-lg border border-white/80 px-3 py-0.5 text-[11px] sm:text-xs font-medium text-neutral-800 shadow-sm"
+                >
+                  <Icon className="h-5 w-5 text-[#BC1F1A] bg-[#BC1F1A]/10 p-0.5 rounded-full" />
+                  {text}
+                </span>
+              ))}
+            </div>
           </div>
 
           <SearchBar />
 
-          {/* <div className="flex flex-wrap items-center gap-2.5 mt-6">
-            <span className="text-white/80 text-xs font-medium mr-1">
-              <TrendingUp className="inline-block h-4 w-4 mr-1 text-green-500" /> Popular Keywords
-            </span>
-            {HERO_KEYWORDS.map(({ label, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="px-2 py-1 sm:px-3.5 sm:py-1 rounded-md bg-white/20 backdrop-blur-lg text-xs text-white font-medium transition-all duration-300 hover:bg-brand-600/50 hover:border-brand-600 hover:text-white"
-              >
-                {label}
-              </Link>
-            ))}
-          </div> */}
           <div className="mt-6 w-0 min-w-full">
-            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:whitespace-normal">
-              <span className="shrink-0 text-white text-xs font-medium mr-1">
-                <TrendingUp className="inline-block h-4 w-4 mr-1 text-green-500" /> Popular Searches
+            <div className="flex items-center gap-2">
+              <span className="shrink-0 inline-flex items-center gap-1.5 text-black/80 text-xs font-semibold">
+                <TrendingUp className="h-4 w-4 text-green-500" />
+                Popular Searches :
               </span>
-              {HERO_KEYWORDS.map(({ label, href }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="shrink-0 px-2 py-1 sm:px-3.5 sm:py-1 rounded-md bg-black/20 backdrop-blur-lg text-xs text-white font-medium transition-all duration-300 hover:bg-black/50 hover:border-brand-600 hover:text-white"
+
+              <div
+                data-start="true"
+                data-end="false"
+                className="group relative min-w-0 flex-1"
+              >
+                <button
+                  type="button"
+                  aria-label="Scroll left"
+                  onClick={(e) =>
+                    e.currentTarget.parentElement
+                      ?.querySelector<HTMLElement>("[data-scroll-row]")
+                      ?.scrollBy({ left: -240, behavior: "smooth" })
+                  }
+                  className="absolute left-0 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md backdrop-blur-lg transition-all duration-200 hover:scale-110 hover:bg-white active:scale-95 group-data-[start=true]:pointer-events-none group-data-[start=true]:opacity-0"
                 >
-                  {label}
-                  <span className="ml-2">›</span>
-                </Link>
-              ))}
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <div
+                  data-scroll-row
+                  ref={(el) => {
+                    if (el) syncEdges(el);
+                  }}
+                  onScroll={(e) => syncEdges(e.currentTarget)}
+                  className="flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap scroll-smooth snap-x snap-proximity px-9 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_2.25rem,black_calc(100%-2.25rem),transparent)]"
+                >
+                  {HERO_KEYWORDS.map(({ label, href }) => (
+                    <Link
+                      key={label}
+                      href={href}
+                      className="group/chip shrink-0 snap-start inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 rounded-md bg-black/40 backdrop-blur-lg border border-white/10 text-xs text-white font-medium transition-all duration-300 hover:bg-black/60 hover:border-white hover:shadow-lg"
+                    >
+                      {label}
+                      <ChevronRight className="h-3.5 w-3.5 text-white/60 transition-transform duration-300 group-hover/chip:translate-x-0.5 group-hover/chip:text-white" />
+                    </Link>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  aria-label="Scroll right"
+                  onClick={(e) =>
+                    e.currentTarget.parentElement
+                      ?.querySelector<HTMLElement>("[data-scroll-row]")
+                      ?.scrollBy({ left: 240, behavior: "smooth" })
+                  }
+                  className="absolute right-0 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md backdrop-blur-lg transition-all duration-200 hover:scale-110 hover:bg-white active:scale-95 group-data-[end=true]:pointer-events-none group-data-[end=true]:opacity-0"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -415,7 +429,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
       </HomeSearchSection> */}
 
       {/* Stats */}
-      <section className="bg-brand-600">
+      {/* <section className="bg-brand-600">
         <div className="container-x">
           <div className="grid grid-cols-2 md:grid-cols-4">
             {statBlocks.map((s) => (
@@ -426,10 +440,10 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Ticker */}
-      <section aria-label="Highlights" className="relative overflow-hidden border-y border-neutral-200 bg-white py-4">
+      {/* <section aria-label="Highlights" className="relative overflow-hidden border-y border-neutral-200 bg-white py-4">
         <style>{`
           @keyframes tickerSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
           .ticker-track { animation: tickerSlide 40s linear infinite; }
@@ -450,6 +464,34 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                   >
                     {text}
                     <Asterisk className="text-amber-400" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section> */}
+      <section aria-label="Highlights" className="relative overflow-hidden border-y border-neutral-200 bg-brand-600 py-4">
+        <style>{`
+          @keyframes tickerSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+          .ticker-track { animation: tickerSlide 40s linear infinite; }
+          .ticker-mask {
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+                    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          }
+          @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+        `}</style>
+        <div className="ticker-mask overflow-hidden">
+          <div className="ticker-track flex w-max items-center">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
+                {TICKER.map((text) => (
+                  <span
+                    key={text}
+                    className="flex items-center gap-4 px-6 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-white"
+                  >
+                    {text}
+                    <Asterisk className="text-amber-300" />
                   </span>
                 ))}
               </div>
@@ -509,7 +551,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
       )} */}
 
       {/* Property types */}
-      <section className="pt-20 pb-10">
+      <section className="pt-10 pb-10">
         <div className="container-x">
           <div className="flex items-center justify-between">
             <div className="text-left mb-12">
@@ -552,10 +594,10 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
       </section>
 
       {/* Featured */}
-      {featured.length > 0 && (
+      {/* {featured.length > 0 && (
         <section className="relative pt-10 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-brand-50/50 via-white to-white pointer-events-none" />
-          {/* <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-amber-100/30 blur-3xl rounded-full pointer-events-none" /> */}
+          <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-amber-100/30 blur-3xl rounded-full pointer-events-none" />
           <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-brand-200/30 blur-3xl rounded-full pointer-events-none" />
 
           <div className="container-x relative">
@@ -588,16 +630,173 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
             </div>
           </div>
         </section>
+      )} */}
+
+      {/* Featured */}
+      {featured.length > 0 && (
+        <section className="relative pt-10 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-50/50 via-white to-white pointer-events-none" />
+          <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-brand-200/30 blur-3xl rounded-full pointer-events-none" />
+
+          <style>{`@keyframes featured-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
+
+          <div className="container-x relative">
+            {/* Header + project switcher */}
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
+              <div>
+                <span className="text-brand-500 font-semibold text-sm uppercase">Handpicked for you</span>
+                <h2 className="font-serif text-2xl font-bold text-neutral-900 mt-1">Featured Properties</h2>
+                {/* <p className="text-sm text-neutral-500 mt-1">Explore our top projects, one at a time</p> */}
+              </div>
+
+              <div className="flex items-end gap-3 min-w-0">
+                <div className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  {featured.slice(0, 6).map((p, i) => {
+                    const isActive = i === active;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => swiperRef.current?.slideToLoop(i)}
+                        aria-label={`Show ${p.title}`}
+                        aria-current={isActive}
+                        className={`group/thumb shrink-0 w-28 text-left transition-all duration-300 ${isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100'
+                          }`}
+                      >
+                        <span
+                          className={`relative block h-16 overflow-hidden rounded-lg border-2 transition-colors ${isActive ? 'border-amber-400' : 'border-transparent'
+                            }`}
+                        >
+                          <img src={p.image_url} alt="" className="h-full w-full object-cover" loading="lazy" />
+                          {isActive && (
+                            <span className="absolute inset-x-0 bottom-0 h-1 bg-black/20">
+                              <span
+                                key={active}
+                                className="block h-full origin-left bg-amber-400"
+                                style={{
+                                  animation: 'featured-progress 6000ms linear forwards',
+                                  animationPlayState: playing ? 'running' : 'paused',
+                                }}
+                              />
+                            </span>
+                          )}
+                        </span>
+                        <span
+                          className={`mt-1.5 block truncate text-xs ${isActive ? 'font-semibold text-neutral-900' : 'text-neutral-500'
+                            }`}
+                        >
+                          {p.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Controls */}
+                <div className="hidden sm:flex items-center gap-2 pb-6">
+                  <button
+                    type="button"
+                    onClick={() => swiperRef.current?.slidePrev()}
+                    aria-label="Previous project"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white hover:border-amber-400 hover:bg-amber-50 transition-colors"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  {/* <button
+                    type="button"
+                    onClick={() => {
+                      const s = swiperRef.current;
+                      if (!s) return;
+                      if (playing) s.autoplay.pause();
+                      else s.autoplay.resume();
+                      setPlaying(!playing);
+                    }}
+                    aria-label={playing ? 'Pause autoplay' : 'Play autoplay'}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950 text-white hover:bg-amber-400 hover:text-neutral-950 transition-colors"
+                  >
+                    {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  </button> */}
+                  <button
+                    type="button"
+                    onClick={() => swiperRef.current?.slideNext()}
+                    aria-label="Next project"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white hover:border-amber-400 hover:bg-amber-50 transition-colors"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Slider */}
+            <div
+              className="relative featured-properties-slider
+          [&_.swiper-slide]:transition-all [&_.swiper-slide]:duration-500
+          [&_.swiper-slide:not(.swiper-slide-active)]:opacity-40
+          [&_.swiper-slide:not(.swiper-slide-active)]:scale-[0.97]
+          [&_.swiper-slide:not(.swiper-slide-active)]:blur-[1px]"
+            >
+              <Swiper
+                modules={[Navigation, Autoplay]}
+                onSwiper={(s) => (swiperRef.current = s)}
+                onSlideChange={(s) => setActive(s.realIndex)}
+                spaceBetween={24}
+                slidesPerView={1}
+                autoplay={{ delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+                loop={featured.length > 3}
+                breakpoints={{ 640: { slidesPerView: 1.5 }, 768: { slidesPerView: 1 }, 1024: { slidesPerView: 1.3 } }}
+                className="!pb-12"
+              >
+                {featured.map((property) => (
+                  <SwiperSlide key={property.id}>
+                    <PropertyCardHorizontal property={property} href={getPropertyPath(property)} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+
+              {/* Right-edge fade + floating next button over the peeking card */}
+              <div className="pointer-events-none absolute right-0 top-0 z-10 hidden h-[calc(100%-3rem)] w-40 bg-gradient-to-l from-white via-white/70 to-transparent lg:block" />
+              {/* <button
+                type="button"
+                onClick={() => swiperRef.current?.slideNext()}
+                aria-label="Next project"
+                className="absolute right-6 top-[calc(50%-1.5rem)] z-20 hidden h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-neutral-200 hover:bg-amber-400 hover:ring-amber-400 transition-colors lg:flex"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button> */}
+            </div>
+          </div>
+        </section>
       )}
 
       {/* Exclusive */}
       {exclusive.length > 0 && (
-        <section className="pt-10 bg-amber-50">
+        <section className="relative pt-10 bg-amber-50">
+          {/* <div className="pointer-events-none absolute left-1/4 top-0 h-[260px] w-[720px] -translate-x-1/2 rounded-full bg-amber-200/30 blur-3xl" /> */}
           <div className="container-x">
             <div className="flex items-end justify-between mb-10">
               <div>
-                <span className="text-brand-500 font-semibold text-sm uppercase tracking-wider">OneMillionSqFt&apos;s</span>
-                <h2 className="font-serif text-2xl md:text-2xl font-bold text-neutral-900 mt-2">Exclusive Projects</h2>
+                {/* <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d9b66a] via-[#e6c981] to-[#c9a45c] py-1.5 pl-2 pr-3.5 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-950">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-950/90">
+                    <Crown className="h-3 w-3 text-amber-300" strokeWidth={2.25} />
+                  </span>
+                  OneMillionSqFt&apos;s
+                </span> */}
+                <span className="inline-flex whitespace-nowrap bg-gradient-to-b from-[#d9b66a] via-[#e6c981] to-[#c9a45c] bg-clip-text text-transparent text-sm font-bold uppercase tracking-wider">
+                  {/* <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-950/90 mr-1">
+                    <Crown className="h-3 w-3 text-amber-300" strokeWidth={2.25} />
+                  </span> */}
+                  OneMillionSqFt&apos;s
+                </span>
+                <h2 className="font-serif text-2xl md:text-2xl font-bold text-neutral-900 mt-2">Exclusive Projects to Explore</h2>
+                {/* <p className="mt-4 text-sm leading-relaxed text-neutral-500">
+                  Exclusive projects you will only find with us, with early access and offers you won&apos;t see elsewhere.
+                </p> */}
+                {/* <div className="mt-4 flex items-center justify-start gap-3" aria-hidden="true">
+                  <span className="h-px w-16 bg-gradient-to-r from-transparent to-amber-400" />
+                  <span className="h-2 w-2 rotate-45 bg-amber-400" />
+                  <span className="h-px w-16 bg-gradient-to-l from-transparent to-amber-400" />
+                </div> */}
               </div>
               <SliderNav id="exclusive" tone="gold" />
             </div>
@@ -613,7 +812,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                 breakpoints={{
                   640: { slidesPerView: 1.5 },
                   768: { slidesPerView: 2 },
-                  1024: { slidesPerView: 2.3 },
+                  1024: { slidesPerView: 2.4 },
                 }}
                 className="!pb-12"
               >
@@ -697,7 +896,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="text-neutral-300 group-hover:text-brand-500 transition-colors duration-300">
+                    <div className="text-neutral-400 group-hover:text-brand-500 transition-colors duration-300">
                       <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </div>
@@ -768,7 +967,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
       <section className="py-10 md:py-16 bg-white">
         <div className="container-x">
           <div className="text-left mb-12">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-4 py-1 text-xs uppercase font-semibold text-brand-400 mb-4">
+            <span className="inline-flex items-center gap-2 rounded-full text-sm uppercase font-semibold text-brand-500 mb-4">
               <MapPin className="h-3.5 w-3.5" />
               Explore by Location
             </span>
@@ -786,7 +985,13 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                 <div key={city.slug} className="bg-amber-50 p-2 md:p-4 rounded-2xl shadow-sm border border-neutral-200">
                   <div className="relative h-72 md:h-80 rounded-2xl overflow-hidden mb-4 group">
                     <div className="absolute inset-0 bg-gradient-to-br from-neutral-400 via-neutral-600 to-neutral-500" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+                    {/* <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" /> */}
+                    {/* <div
+                      aria-hidden
+                      className="absolute inset-0 bg-cover bg-center bg-black/20"
+                      style={{ backgroundImage: "url('https://res.cloudinary.com/dib2kvojz/image/upload/v1796129441/183_1_e4getp.jpg')" }}
+                    /> */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30" />
 
                     <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                       <div>
@@ -850,7 +1055,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
               {/* <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-600">
                 From the journal
               </span> */}
-              <h2 className="font-serif text-2xl font-bold leading-tight text-neutral-900 md:text-2xl">News &amp; Articles</h2>
+              <h2 className="font-serif text-2xl font-bold leading-tight text-neutral-900 md:text-3xl">News &amp; Articles</h2>
               <p className="mt-3 text-neutral-500">
                 Market trends, buying guides, and expert perspectives to help you make informed real estate decisions.
               </p>
@@ -897,7 +1102,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                         {posts[0].readTime} min read
                       </span>
                     </div>
-                    <h3 className="mb-3 max-w-2xl font-sans text-md font-semibold leading-snug text-white md:text-[1.65rem]">
+                    <h3 className="mb-3 max-w-2xl font-sans text-md font-semibold leading-snug text-white md:text-2xl">
                       {posts[0].title}
                     </h3>
                     <p className="max-w-xl text-sm leading-relaxed text-white/75 line-clamp-2">{posts[0].excerpt}</p>

@@ -104,7 +104,7 @@ export default async function PropertiesPage({ searchParams }: Props) {
 
         <section className="bg-neutral-100">
           <div className="container-mx py-4">
-            <h1 className="mb-4 font-sans text-xl font-semibold text-neutral-900 md:text-xl">{heading}</h1>
+            <h1 className="mb-4 font-sans text-md font-semibold text-neutral-900 md:text-lg">{heading}</h1>
 
             <div className="flex gap-6">
               <FilterSidebar />
