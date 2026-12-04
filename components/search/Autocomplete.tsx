@@ -260,7 +260,7 @@ export function SuggestionList({ ac, query, portal = false }: ListProps) {
     <div
       data-autocomplete-list={ac.listId}
       style={portal && rect ? { position: 'fixed', top: rect.top, left: rect.left, width: rect.width } : undefined}
-      className={`${portal ? 'z-[70]' : 'absolute left-0 right-0 top-full z-50 mt-2'} max-h-[min(70vh,28rem)] overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 text-left shadow-xl`}
+      className={`${portal ? 'z-[70]' : 'absolute left-0 right-0 top-full z-50 mt-2'} max-h-[min(70vh,28rem)] overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 text-left shadow-lg`}
     >
       <ul id={ac.listId} role="listbox" aria-label="Search suggestions">
         {groups.map((g) => {
@@ -279,9 +279,8 @@ export function SuggestionList({ ac, query, portal = false }: ListProps) {
                     onMouseDown={(e) => e.preventDefault()}
                     onMouseEnter={() => ac.setActive(index)}
                     onClick={() => ac.pick(s)}
-                    className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 ${
-                      ac.active === index ? 'bg-brand-50' : ''
-                    }`}
+                    className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 ${ac.active === index ? 'bg-brand-50' : ''
+                      }`}
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-500">
                       <Icon className="h-4 w-4" />

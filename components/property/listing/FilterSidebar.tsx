@@ -12,7 +12,7 @@ export function FilterSidebar() {
 
   return (
     <aside className="hidden lg:block w-[330px] flex-shrink-0" aria-label="Filters">
-      <div className="bg-white rounded-xl border border-neutral-200 p-4 sticky top-48 max-h-[calc(100vh-13rem)] overflow-y-auto">
+      <div className="bg-white rounded-xl border border-neutral-200 p-4 sticky top-48 max-h-[calc(100vh-13rem)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex items-center justify-between mb-6">
           <h2 className="font-sans font-semibold text-neutral-900 flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-brand-600" />
