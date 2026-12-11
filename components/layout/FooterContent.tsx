@@ -95,9 +95,16 @@ const SKYLINE: number[][] = [
 function FooterColumn({ title, links }: { title: string; links: LinkItem[] }) {
   return (
     <div>
-      <h3 className="font-sans mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white">
+      {/* <h3 className="font-sans mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white">
         <span className="h-3.5 w-1 bg-brand-500" aria-hidden />
         {title}
+      </h3> */}
+      <h3 className="relative mb-5 inline-block font-sans text-xs font-semibold uppercase tracking-wide text-white">
+        {title}
+        <span
+          className="absolute -bottom-2 left-0 h-0.5 w-10 rounded-full bg-brand-500"
+          aria-hidden
+        />
       </h3>
       <ul className="space-y-3 text-sm">
         {links.map((l) => (
@@ -266,9 +273,12 @@ export function FooterContent({ popularSearches }: { popularSearches: LinkItem[]
             <Link href="/" className="mb-5 inline-flex items-center gap-2">
               <img src={LOGO_SRC} alt="OneMillionSqFt" className="h-10 w-auto object-contain" />
             </Link>
-            <p className="mb-6 max-w-sm text-sm leading-relaxed text-neutral-400">
+            {/* <p className="mb-6 max-w-sm text-sm leading-relaxed text-neutral-400">
               Your trusted partner for your properties. Discover flats and plots that match your
               lifestyle and aspirations.
+            </p> */}
+            <p className="mb-6 max-w-sm text-sm leading-relaxed text-neutral-400 uppercase tracking-[0.2em]">
+              Explore. Discover. Own.
             </p>
 
             <ul className="mb-6 space-y-3 text-sm">

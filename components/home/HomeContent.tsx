@@ -32,6 +32,7 @@ import {
   Pause,
   Play,
   Crown,
+  Headset,
 } from 'lucide-react';
 import Image from "next/image";
 
@@ -208,7 +209,7 @@ function SliderNav({ id, tone }: { id: string; tone: 'brand' | 'light' | 'gold' 
       'bg-brand-600 text-white shadow-sm transition-all duration-300 hover:brightness-105 hover:shadow-md',
     light:
       'bg-white text-brand-600 shadow-sm transition-all duration-300 hover:bg-brand-600 hover:text-white hover:shadow-md',
-    gold: 'border border-amber-300/70 bg-gradient-to-b from-[#d9b66a] via-[#e6c981] to-[#c9a45c] text-amber-950 shadow-sm transition-all duration-300 hover:bg-amber-500 hover:border-amber-400 hover:brightness-105 hover:shadow-md',
+    gold: 'border border-amber-300/70 bg-gradient-to-br from-[#d9b66a] via-[#e6c981] to-[#c9a45c] text-amber-950 shadow-sm transition-all duration-300 hover:bg-amber-500 hover:border-amber-400 hover:brightness-105 hover:shadow-md',
   }[tone];
   return (
     <div className="flex items-center gap-2">
@@ -437,7 +438,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
           </div>
 
           {/* bottom padding clears the top half of the search dock */}
-          <div className="container-x relative z-10 pt-40 pb-52 md:pb-36">
+          <div className="container-x relative z-10 pt-40 pb-48 md:pb-36">
             <div className="mx-auto max-w-3xl animate-slide-up text-center">
               <h1 className="mb-4 font-sans text-2xl font-bold leading-tight text-black sm:text-3xl md:text-3xl">
                 Your Dream{" "}
@@ -450,7 +451,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                 Discover RERA-registered premium flats, plots, and commercial spaces from trusted developers.
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              {/* <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 {[
                   { icon: BadgeCheck, text: "RERA Registered" },
                   { icon: ShieldCheck, text: "Trusted Developers" },
@@ -464,7 +465,38 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                     {text}
                   </span>
                 ))}
+              </div> */}
+
+              <div className="mt-5 w-full min-w-0 max-w-full overflow-hidden">
+                <style>{`
+    @keyframes badge-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+  `}</style>
+
+                <div className="flex w-max animate-[badge-marquee_30s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:[animation-play-state:paused]">
+                  {Array.from({ length: 4 }, (_, copy) => (
+                    <div key={copy} aria-hidden={copy > 0} className="flex shrink-0 gap-2 pr-2">
+                      {[
+                        { icon: BadgeCheck, text: "RERA Registered" },
+                        { icon: ShieldCheck, text: "Trusted Developers" },
+                        { icon: CirclePercent, text: "100% No Brokerage" },
+                        { icon: Headset, text: "Dedicated Assistance" },
+                      ].map(({ icon: Icon, text }) => (
+                        <span
+                          key={text}
+                          className="inline-flex h-8 w-[155px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/80 bg-white/60 px-3 text-[11px] font-medium text-neutral-800 shadow-sm backdrop-blur-lg sm:w-[175px] sm:text-xs"
+                        >
+                          <Icon className="h-5 w-5 shrink-0 rounded-full bg-[#BC1F1A]/10 p-0.5 text-[#BC1F1A]" />
+                          <span className="whitespace-nowrap">{text}</span>
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
+
             </div>
           </div>
         </section>
@@ -530,7 +562,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
           </div>
         </div>
 
-        <section aria-label="Highlights" className="relative hidden overflow-hidden border-y border-neutral-200 bg-brand-600 py-3 sm:block">
+        <section aria-label="Highlights" className="relative hidden overflow-hidden border-y border-neutral-200 bg-gradient-to-b from-brand-500 to-brand-700 py-3 sm:block">
           <style>{`
           @keyframes tickerSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
           .ticker-track { animation: tickerSlide 40s linear infinite; }
@@ -742,8 +774,8 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
             {/* Header + project switcher */}
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
               <div>
-                <span className="text-brand-500 font-semibold text-sm uppercase">Handpicked for you</span>
-                <h2 className="font-serif text-2xl font-bold text-neutral-900 mt-1">Featured Properties</h2>
+                <span className="text-brand-500 font-semibold text-sm uppercase">Featured Properties</span>
+                <h2 className="font-serif text-2xl font-bold text-neutral-900 mt-1">Handpicked for You</h2>
                 {/* <p className="text-sm text-neutral-500 mt-1">Explore our top projects, one at a time</p> */}
               </div>
 
@@ -880,11 +912,11 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
             </div>
             <Link
               href={allPropertiesHref()}
-              className="group hidden items-center gap-2 rounded-full border border-neutral-200 py-1.5 pl-5 pr-1.5 text-sm font-semibold text-neutral-900 transition-all duration-300 hover:border-brand-600 md:flex"
+              className="group hidden items-center gap-2 rounded-full py-1.5 pl-5 pr-1.5 text-sm font-semibold text-neutral-900 transition-all duration-300 hover:border-brand-600 md:flex"
             >
               View All Properties
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-white transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </Link>
           </div>
@@ -1028,7 +1060,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                   key={p.slug}
                   href={possessionHref(p.slug)}
                   aria-label={`Browse ${p.label} properties`}
-                  className="group relative flex flex-col p-5 rounded-2xl border border-neutral-200 bg-white text-left overflow-hidden hover:border-neutral-300 hover:shadow-lg hover:shadow-neutral-200/60 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                  className="group relative flex flex-col p-5 rounded-2xl border bg-white text-left overflow-hidden hover:shadow-lg hover:border-brand-600 hover:shadow-neutral-200/60 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                 >
                   <div className="absolute bottom-0 inset-x-0 h-1 bg-red-600 opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="flex items-start justify-between mb-4">
@@ -1075,8 +1107,8 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
       <section className="py-10 bg-amber-50">
         <div className="container-x">
           <div className="mb-8">
-            <span className="text-sm font-semibold uppercase text-brand-500">Find by configuration</span>
-            <h2 className="font-serif text-2xl md:text-2xl font-bold text-neutral-900 mt-2">Browse by BHK</h2>
+            <span className="text-sm font-semibold uppercase text-brand-500">Browse by BHK</span>
+            <h2 className="font-serif text-2xl md:text-2xl font-bold text-neutral-900 mt-2">Find by Specifications</h2>
             <p className="text-neutral-600 mt-3 max-w-2xl">
               Explore homes based on the number of bedrooms that suit your lifestyle and requirements.
             </p>
@@ -1087,7 +1119,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
               <Link
                 key={item.title}
                 href={item.href}
-                className="group relative overflow-hidden rounded-2xl bg-white border border-neutral-200 p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-brand-300"
+                className="group relative overflow-hidden rounded-2xl bg-white border border-neutral-200 p-4 text-left transition-all duration-300 hover:shadow-xl hover:border-brand-300"
               >
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-red-500 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white">
@@ -1127,11 +1159,11 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                   <div className="relative h-72 md:h-80 rounded-2xl overflow-hidden mb-4 group">
                     <div className="absolute inset-0 bg-gradient-to-br from-neutral-400 via-neutral-600 to-neutral-500" />
                     {/* <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" /> */}
-                    {/* <div
+                    <div
                       aria-hidden
-                      className="absolute inset-0 bg-cover bg-center bg-black/20"
-                      style={{ backgroundImage: "url('https://res.cloudinary.com/dib2kvojz/image/upload/v1796129441/183_1_e4getp.jpg')" }}
-                    /> */}
+                      className="absolute inset-0 bg-cover bg-center bg-black/20 grayscale"
+                      style={{ backgroundImage: "url('https://res.cloudinary.com/dib2kvojz/image/upload/v1796972784/vibrant-sunset-scene-featuring-modern-buildings-palm-trees-near-tranquil-waterway_zoo8a2.jpg')" }}
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30" />
 
                     <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -1204,11 +1236,11 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
 
             <Link
               href={PATHS.blog}
-              className="group hidden items-center gap-2 rounded-full border border-neutral-200 py-1.5 pl-5 pr-1.5 text-sm font-semibold text-neutral-900 transition-all duration-300 hover:border-brand-600 md:flex"
+              className="group hidden items-center gap-2 rounded-full py-1.5 pl-5 pr-1.5 text-sm font-semibold text-neutral-900 transition-all duration-300 hover:border-brand-600 md:flex"
             >
               View All Articles
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-white transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             </Link>
           </div>
@@ -1276,7 +1308,7 @@ export function HomeContent({ featured, exclusive, latest, cities, stats, builde
                         {post.readTime} min
                       </span>
                     </div>
-                    <h4 className="font-sans text-[15px] font-semibold leading-snug text-neutral-900 transition-colors duration-300 line-clamp-2 group-hover:text-brand-600 sm:text-base">
+                    <h4 className="font-sans text-[15px] font-semibold leading-snug text-neutral-900 transition-colors duration-300 line-clamp-1 group-hover:text-brand-600 sm:text-base">
                       {post.title}
                     </h4>
                     <p className="mt-1.5 hidden text-xs leading-relaxed text-neutral-500 line-clamp-2 sm:block">{post.excerpt}</p>

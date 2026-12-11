@@ -47,7 +47,7 @@ export function StickyPropertyAd({ ad }: { ad: PropertyAd }) {
     return (
         <aside
             aria-label="Sponsored property"
-            className="fixed left-0 top-1/2 z-40 hidden w-56 -translate-y-1/2 overflow-hidden rounded-2xl rounded-l-none border border-white/50 bg-white p-1 shadow-[0_8px_32px_rgba(31,38,135,0.25),inset_0_1px_0_rgba(255,255,255,0.6)] supports-[backdrop-filter]:bg-white/50 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 xl:block"
+            className="fixed left-0 top-80 z-40 hidden w-56 -translate-y-1/2 overflow-hidden rounded-2xl rounded-l-none border border-white/50 bg-white p-1 shadow-[0_8px_32px_rgba(31,38,135,0.25),inset_0_1px_0_rgba(255,255,255,0.6)] supports-[backdrop-filter]:bg-white/50 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 xl:block"
         >
             {/* soft light sheen across the glass */}
             <div
@@ -86,7 +86,7 @@ export function StickyPropertyAd({ ad }: { ad: PropertyAd }) {
                         <p className="text-sm font-bold text-brand-700">{ad.price}</p>
                     </div> */}
 
-                    <span className="block rounded-lg border border-white/30 bg-brand-600 py-2 text-center text-xs font-semibold text-white shadow-md transition-colors hover:bg-brand-700">
+                    <span className="block rounded-lg border border-white/30 bg-gradient-to-br from-brand-500 to-brand-700 py-2 text-center text-xs font-semibold text-white shadow-md transition-colors hover:bg-brand-700">
                         View Details
                     </span>
                 </div>

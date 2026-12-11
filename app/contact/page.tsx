@@ -155,8 +155,8 @@ function Hero() {
             </div>
 
             <div className="container-x relative px-4 pb-40 pt-24 sm:pt-32 lg:pb-56 lg:pt-36">
-                <Reveal className="mx-auto max-w-4xl text-center">
-                    <Eyebrow center>Contact Us</Eyebrow>
+                <Reveal className="mx-auto max-w-5xl text-center">
+                    <Eyebrow center className="uppercase tracking-wider">Contact Us</Eyebrow>
                     <h1 className="font-serif text-3xl font-semibold leading-[1.1] text-neutral-900 sm:text-5xl lg:text-6xl">
                         Tell us{' '}
                         <span className="text-brand-600">what home looks like to you.</span>

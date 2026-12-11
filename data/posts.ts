@@ -1,3 +1,11 @@
+export type Block =
+    | { type: 'p'; text: string }
+    | { type: 'h2'; text: string }
+    | { type: 'quote'; text: string; cite?: string }
+    | { type: 'image'; src: string; caption: string }
+    | { type: 'list'; items: string[] }
+    | { type: 'cta'; title: string; text: string; closing?: string };
+
 export interface BlogPost {
     id: number;
     slug: string;
@@ -7,68 +15,72 @@ export interface BlogPost {
     category: string;
     date: string;
     readTime: number;
+    // Optional rich fields. If omitted, the detail page uses defaults.
+    author?: { name: string; role: string; avatar: string };
+    tags?: string[];
+    takeaways?: string[];
+    body?: Block[];
 }
 
 export const posts: BlogPost[] = [
     {
         id: 1,
-        slug: 'chennai-real-estate-outlook-2026',
-        title: "Chennai's Real Estate Outlook: What Buyers Should Expect in 2026",
+        slug: 'chennai-real-estate-2026-next-property-hotspots',
+        title: 'Chennai Real Estate 2026: Which Areas Are Becoming the Next Property Hotspots?',
         excerpt:
-            'Rising demand in OMR and GST Road corridors, new RERA guidelines, and where prices are headed this year.',
+            'From OMR and GST Road to Porur, Oragadam and Ponneri — the corridors where infrastructure and jobs are driving demand.',
         image:
-            'https://images.pexels.com/photos/37224965/pexels-photo-37224965.jpeg?auto=compress&cs=tinysrgb&w=1200',
+            'https://res.cloudinary.com/dib2kvojz/image/upload/v1796964509/modern-buildings-city-against-sky-sunset_dv5kgy.jpg',
         category: 'Market Trends',
-        date: 'Sep 21, 2026',
-        readTime: 6,
+        date: 'Oct 1, 2026',
+        readTime: 2,
     },
     {
         id: 2,
-        slug: 'first-time-home-buyer-checklist',
-        title: 'The Complete Checklist Every First-Time Home Buyer Needs',
+        slug: 'plot-vs-apartment-smarter-investment-chennai',
+        title: 'Plot vs Apartment: Which Is the Smarter Property Investment in Chennai?',
         excerpt:
-            'From loan pre-approval to final registration — the steps that save you time, money, and stress.',
+            'Land appreciation or rental income? How to choose between a plot and an apartment based on your goals, budget and timeline.',
         image:
-            'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200',
+            'https://res.cloudinary.com/dib2kvojz/image/upload/v1796965157/building-field-with-blue-sky-background_zqmuha.jpg',
         category: 'Buying Guide',
-        date: 'Sep 21, 2026',
-        readTime: 4,
+        date: 'Oct 8, 2026',
+        readTime: 2,
     },
     {
         id: 3,
-        slug: 'rera-registration-explained',
-        title: 'RERA Registration Explained: Why It Matters for Every Buyer',
+        slug: 'how-technology-is-changing-the-way-chennai-buys-property',
+        title: 'From Scroll to Site Visit: How Technology Is Changing the Way Chennai Buys Property',
         excerpt:
-            'What RERA actually protects you from, and how to verify a project before you sign.',
+            'Online search, virtual tours, maps and instant enquiries are making property decisions faster, clearer and more informed.',
         image:
-            'https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        category: 'Legal',
-        date: 'Sep 21, 2026',
-        readTime: 5,
+            'https://res.cloudinary.com/dib2kvojz/image/upload/v1796965158/person-interacting-with-real-estate-interface-tablet-office_zgdjoa.jpg',
+        category: 'Technology',
+        date: 'Oct 15, 2026',
+        readTime: 2,
     },
     {
         id: 4,
-        slug: 'home-loan-interest-rates-guide',
-        title: 'Home Loan Interest Rates: A Simple Guide for 2026',
+        slug: 'rise-of-commercial-spaces-in-chennai',
+        title: 'The Rise of Commercial Spaces in Chennai: Where Should Businesses Look Next?',
         excerpt:
-            'How to compare lenders and lock in the best rate for your budget.',
+            'The locations to watch for offices, retail, warehouses and factories — and how to pick the right commercial space.',
         image:
-            'https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        category: 'Finance',
-        date: 'Sep 21, 2026',
-        readTime: 3,
+            'https://res.cloudinary.com/dib2kvojz/image/upload/v1796965157/3d-rendering-illustration-robots-lead-business-development-leaving-people-career-ladder_j0n3dz.jpg',
+        category: 'Commercial',
+        date: 'Oct 22, 2026',
+        readTime: 2,
     },
     {
         id: 5,
-        slug: 'villa-vs-apartment-which-is-right',
-        title: 'Villa vs. Apartment: Which Is Right for Your Family?',
+        slug: 'what-buyers-look-for-before-a-site-visit',
+        title: 'Why Property Listings Matter: What Buyers Actually Look for Before Making a Site Visit',
         excerpt:
-            'Weighing space, maintenance, and long-term value between the two.',
+            'Photos, accurate details, location, pricing and verification — what makes a listing earn a visit, and how owners can improve theirs.',
         image:
-            'https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        category: 'Buying Guide',
-        date: 'Sep 21, 2026',
-        readTime: 4,
+            'https://res.cloudinary.com/dib2kvojz/image/upload/v1796965157/person-using-digital-tablet-laptop-with-virtual-real-estate-interface-featuring-house_vrzjcz.jpg',
+        category: 'Listing Tips',
+        date: 'Oct 29, 2026',
+        readTime: 2,
     },
 ];
-

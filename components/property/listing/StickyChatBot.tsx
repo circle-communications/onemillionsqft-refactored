@@ -297,7 +297,7 @@ export function StickyChatBot() {
                             type="submit"
                             tabIndex={open ? 0 : -1}
                             aria-label="Send on WhatsApp"
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                         >
                             <Send className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -312,7 +312,7 @@ export function StickyChatBot() {
                 onClick={toggle}
                 aria-label={open ? 'Close chat' : 'Chat with a property expert'}
                 aria-expanded={open}
-                className="pointer-events-auto relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_10px_30px_-6px_rgba(15,23,42,0.5)] ring-4 ring-white/80 transition-all hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                className="pointer-events-auto relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_10px_30px_-6px_rgba(15,23,42,0.5)] ring-4 ring-brand-200 transition-all hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
             >
                 {!open && !seen && (
                     <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-brand-600/40" />

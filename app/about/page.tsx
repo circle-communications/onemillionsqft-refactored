@@ -192,8 +192,8 @@ function Hero() {
             </div>
 
             <div className="container-x relative px-4 pb-44 pt-24 sm:pt-32 lg:pb-64 lg:pt-40">
-                <Reveal className="mx-auto max-w-4xl text-center">
-                    <Eyebrow center>OneMillionSqFt</Eyebrow>
+                <Reveal className="mx-auto max-w-5xl text-center">
+                    <Eyebrow center className="uppercase tracking-wider">Explore. Discover. Own.</Eyebrow>
                     <h1 className="font-serif text-3xl font-semibold leading-[1.1] text-neutral-900 sm:text-5xl lg:text-6xl">
                         A million square feet is just a number until{' '}
                         <span className="text-brand-600">someone calls it home.</span>

@@ -16,12 +16,12 @@ export function PropertyCardHorizontal({ property, href }: PropertyCardHorizonta
   const { openEnquiry } = useEnquiry();
 
   return (
-    <div className="relative group bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-300 hover:shadow-xl hover:border-brand-200 transition-all duration-300 animate-fade-in">
+    <div className="relative group bg-white rounded-2xl overflow-hidden shadow-md border hover:shadow-xl hover:border-brand-200 transition-all duration-300 animate-fade-in">
       <span className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1 origin-left scale-x-0 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 transition-transform duration-500 ease-out group-hover:scale-x-100" />
 
       <div className="p-2 pb-6 grid grid-cols-1 md:grid-cols-[45%_55%]">
         {property.featured && (
-          <div className="absolute z-10 left-0 top-6 flex items-center gap-1.5 rotate-180 [writing-mode:vertical-rl] rounded-l-md bg-amber-400 py-3 pl-2 pr-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-950 shadow-md">
+          <div className="absolute z-10 left-0 top-6 flex items-center gap-1.5 rotate-180 [writing-mode:vertical-rl] rounded-l-md bg-gradient-to-b from-amber-200 to-amber-400 py-3 pl-2 pr-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-950 shadow-md">
             <span>Featured</span>
             <Sparkles className="h-3.5 w-3.5 rotate-180" strokeWidth={1.5} />
           </div>
@@ -127,7 +127,7 @@ export function PropertyCardHorizontal({ property, href }: PropertyCardHorizonta
 
             <span
               aria-hidden="true"
-              className="shrink-0 inline-flex h-12 items-center gap-3 rounded-full bg-amber-400 pl-5 pr-1.5 text-sm font-bold text-neutral-950 transition-colors duration-300 group-hover:bg-neutral-950 group-hover:text-white"
+              className="shrink-0 inline-flex h-12 items-center gap-3 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 pl-5 pr-1.5 text-sm font-bold text-neutral-950 transition-colors duration-300 group-hover:bg-neutral-950 group-hover:text-white"
             >
               View Details
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950 text-white transition-all duration-300 group-hover:-rotate-45 group-hover:bg-amber-400 group-hover:text-neutral-950">
