@@ -53,6 +53,8 @@ const POST_STEPS = [
 const EASE = 'ease-[cubic-bezier(0.16,1,0.3,1)]';
 const FOCUS = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/40';
 const SCROLL_ROW = 'flex gap-2 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+/** React 18 drops boolean `inert`, so set it as an empty-string attribute. */
+const inertProps = (on: boolean) => (on ? ({ inert: '' } as object) : {});
 
 /* ───────────────────────────── Pieces ───────────────────────────── */
 
@@ -275,8 +277,11 @@ export function SearchBar({ variant = 'hero', postHref, enquireHref, onEnquire, 
   //   }`;
 
   // From md both panels share one grid cell, so the card keeps its height. On mobile the hidden one collapses.
+  // const panelClass = (active: boolean) =>
+  //   `col-start-1 row-start-1 min-w-0 transition-opacity duration-200 motion-reduce:transition-none ${active ? 'opacity-100' : 'pointer-events-none opacity-0 max-md:hidden'
+  //   }`;
   const panelClass = (active: boolean) =>
-    `col-start-1 row-start-1 min-w-0 transition-opacity duration-200 motion-reduce:transition-none ${active ? 'opacity-100' : 'pointer-events-none opacity-0 max-md:hidden'
+    `col-start-1 row-start-1 min-w-0 transition-[opacity,visibility] duration-200 motion-reduce:transition-none ${active ? 'visible opacity-100' : 'invisible opacity-0'
     }`;
 
   const secondaryClass = `flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl lg:h-9 border border-neutral-300 bg-white px-5 text-sm font-semibold text-neutral-800 transition hover:border-neutral-400 ${FOCUS}`;
@@ -381,7 +386,8 @@ export function SearchBar({ variant = 'hero', postHref, enquireHref, onEnquire, 
             role={showTabs ? 'tabpanel' : undefined}
             id="search-panel-buy"
             aria-labelledby={showTabs ? 'search-tab-buy' : undefined}
-            inert={activeTab !== 'buy'}
+            // inert={activeTab !== 'buy'}
+            {...inertProps(activeTab !== 'buy')}
             className={`${panelClass(activeTab === 'buy')} flex flex-col justify-center gap-2.5`}
           >
             {form}
@@ -393,7 +399,8 @@ export function SearchBar({ variant = 'hero', postHref, enquireHref, onEnquire, 
               role="tabpanel"
               id="search-panel-post"
               aria-labelledby="search-tab-post"
-              inert={activeTab !== 'post'}
+              // inert={activeTab !== 'post'}
+              {...inertProps(activeTab !== 'post')}
               className={`${panelClass(activeTab === 'post')} grid grid-cols-1 content-center gap-4 lg:grid-cols-12 lg:items-center lg:gap-5`}
             >
               {/* Info */}
@@ -433,12 +440,13 @@ export function SearchBar({ variant = 'hero', postHref, enquireHref, onEnquire, 
                     e.preventDefault();
                     startPostTransition(() => router.push(postHref));
                   }}
-                  className={`group flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg lg:h-9 bg-brand-600 px-5 text-sm font-semibold text-white transition hover:bg-brand-700 aria-disabled:pointer-events-none aria-disabled:opacity-80 ${FOCUS}`}
+                  // className={`group flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg lg:h-9 bg-brand-600 px-5 text-sm font-semibold text-white transition hover:bg-brand-700 aria-disabled:pointer-events-none aria-disabled:opacity-80 ${FOCUS}`}
+                  className={`flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-500 to-brand-700 px-6 text-sm font-semibold text-white transition hover:bg-brand-600 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80 ${FOCUS}`}
                 >
                   {postPending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Opening…</span>
+                      {/* <span>Loading…</span> */}
                     </>
                   ) : (
                     <>

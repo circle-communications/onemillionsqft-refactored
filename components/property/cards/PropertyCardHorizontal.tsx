@@ -127,10 +127,10 @@ export function PropertyCardHorizontal({ property, href }: PropertyCardHorizonta
 
             <span
               aria-hidden="true"
-              className="shrink-0 inline-flex h-12 items-center gap-3 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 pl-5 pr-1.5 text-sm font-bold text-neutral-950 transition-colors duration-300 group-hover:bg-neutral-950 group-hover:text-white"
+              className="shrink-0 inline-flex h-10 items-center gap-3 rounded-xl bg-gradient-to-b from-brand-500 to-brand-700 pl-5 pr-1.5 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-neutral-950 group-hover:text-white"
             >
               View Details
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950 text-white transition-all duration-300 group-hover:-rotate-45 group-hover:bg-amber-400 group-hover:text-neutral-950">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-neutral-950 transition-all duration-300 group-hover:-rotate-45 group-hover:bg-amber-400 group-hover:text-neutral-950">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </span>

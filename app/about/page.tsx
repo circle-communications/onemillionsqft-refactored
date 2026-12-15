@@ -198,7 +198,7 @@ function Hero() {
                         A million square feet is just a number until{' '}
                         <span className="text-brand-600">someone calls it home.</span>
                     </h1>
-                    <p className="mx-auto mt-8 max-w-2xl text-md lg:text-lg leading-relaxed text-neutral-600">
+                    <p className="mx-auto mt-8 text-md lg:text-lg leading-relaxed text-neutral-600">
                         We help people discover, buy properties with transparent pricing, verified information, and personalised support.
                     </p>
                     <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">

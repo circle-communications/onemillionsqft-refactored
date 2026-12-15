@@ -123,7 +123,7 @@ export function PostCta() {
                             </div>
 
                             {/* Floating notification chip */}
-                            <div className="sell-float hidden absolute -top-6 right-4 items-center gap-2.5 rounded-xl border border-neutral-100 bg-white px-4 py-2.5 shadow-xl shadow-neutral-900/10 sm:flex lg:-right-3">
+                            <div className="sell-float hidden absolute -top-6 right-4 items-center gap-2.5 rounded-xl border border-neutral-100 bg-white px-4 py-2.5 shadow-md shadow-brand-700/40 sm:flex lg:-right-3">
                                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-brand-600">
                                     <BellRing className="h-4 w-4" />
                                 </span>

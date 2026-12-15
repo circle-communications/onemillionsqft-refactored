@@ -146,7 +146,7 @@ export default function PostPropertyPage() {
                     <div className="rounded-2xl bg-white shadow-sm border border-neutral-100">
                         <div className="border-b border-neutral-100 px-6 py-6 sm:px-8">
                             <h1 className="text-2xl font-semibold text-neutral-900">Post Your Property
-                                <span className="rounded-md bg-green-100 mx-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-green-700">
+                                <span className="rounded-md bg-green-100 mx-1 px-2 py-0.5 text-[10px] font-sans font-bold uppercase tracking-wide text-green-700">
                                     Free
                                 </span>
                             </h1>

@@ -411,7 +411,7 @@ function NavDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-neutral-500 transition-colors hover:bg-neutral-100"
+            className="rounded-full p-1 text-neutral-500 transition-colors hover:bg-neutral-100 border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -696,8 +696,8 @@ export function Header({ variant = 'solid' }: HeaderProps) {
                   setOpenMega(null);
                   setDrawerOpen(true);
                 }}
-                className={`rounded-md border p-2.5 transition-colors ${isTransparent
-                  ? 'border-white text-white hover:bg-white/10'
+                className={`rounded-md border p-2 transition-colors ${isTransparent
+                  ? 'border-white bg-white text-black hover:bg-white/80 shadow-sm backdrop-blur-[2px]'
                   : 'border-neutral-300 text-neutral-700 hover:bg-neutral-100'
                   }`}
                 aria-label="Open menu"
@@ -713,7 +713,7 @@ export function Header({ variant = 'solid' }: HeaderProps) {
                 onClick={() => setDrawerOpen(true)}
                 aria-label="Open menu"
                 className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${isTransparent
-                  ? 'border-white/60 text-white hover:bg-white/10'
+                  ? 'border-white/60 bg-white text-black hover:bg-white/20 shadow-sm backdrop-blur-[2px]'
                   : 'border-neutral-200 text-neutral-700 hover:bg-neutral-100'
                   }`}
               >

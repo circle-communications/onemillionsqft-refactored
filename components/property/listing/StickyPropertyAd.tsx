@@ -45,10 +45,29 @@ export function StickyPropertyAd({ ad }: { ad: PropertyAd }) {
     };
 
     return (
+        // <aside
+        //     aria-label="Sponsored property"
+        //     className="fixed left-0 top-80 z-40 hidden w-56 -translate-y-1/2 overflow-hidden rounded-2xl rounded-l-none border border-white/50 bg-white p-1 shadow-[0_8px_32px_rgba(31,38,135,0.25),inset_0_1px_0_rgba(255,255,255,0.6)] supports-[backdrop-filter]:bg-white/50 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 xl:block"
+        // >
         <aside
             aria-label="Sponsored property"
+            style={{
+                animation: 'slideInLeft 0.6s ease-out both',
+            }}
             className="fixed left-0 top-80 z-40 hidden w-56 -translate-y-1/2 overflow-hidden rounded-2xl rounded-l-none border border-white/50 bg-white p-1 shadow-[0_8px_32px_rgba(31,38,135,0.25),inset_0_1px_0_rgba(255,255,255,0.6)] supports-[backdrop-filter]:bg-white/50 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 xl:block"
         >
+            <style jsx>{`
+        @keyframes slideInLeft {
+            from {
+                transform: translate(-100%, -50%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(0, -50%);
+                opacity: 1;
+            }
+        }
+    `}</style>
             {/* soft light sheen across the glass */}
             <div
                 aria-hidden="true"

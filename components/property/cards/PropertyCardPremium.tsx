@@ -20,7 +20,7 @@ export function PropertyCardPremium({ property, href }: PropertyCardProps) {
         src={property.image_url}
         alt=""
         loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100 border-4 border-amber-300"
       />
 
       {/* Depth gradients */}
@@ -56,9 +56,9 @@ export function PropertyCardPremium({ property, href }: PropertyCardProps) {
         </div>
 
         {/* Bottom block */}
-        <div>
+        <div className="backdrop-blur-md p-2 rounded-xl">
           {/* Title */}
-          <h3 className="font-serif text-2xl font-medium leading-[1.15] tracking-tight text-white">
+          <h3 className="font-serif text-xl md:text-2xl font-medium leading-[1.15] tracking-tight text-white">
             <Link
               href={href}
               className="line-clamp-2 text-left after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-amber-400"
